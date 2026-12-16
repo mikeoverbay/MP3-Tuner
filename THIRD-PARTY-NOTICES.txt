@@ -1,0 +1,58 @@
+mp3_tuner
+Copyright (C) 2026 Mike's Creations
+
+This program is free software; you can redistribute it and/or modify it under the terms of
+the GNU General Public License as published by the Free Software Foundation; either version 2
+of the License, or (at your option) any later version. See COPYING for the full license text.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY;
+without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+Source code: https://github.com/mikeoverbay/MP3-Tuner
+
+
+mp3_tuner includes the following third-party software.
+
+===============================================================================
+Rubber Band Library 4.0.0  (native\x86\rubberband.dll / native\x64\rubberband.dll)
+-------------------------------------------------------------------------------
+An audio time-stretching and pitch-shifting library.
+Copyright 2007-2024 Particular Programs Ltd.
+https://breakfastquay.com/rubberband/
+Source: https://github.com/breakfastquay/rubberband
+
+Licensed under the GNU General Public License, version 2 or later (see COPYING).
+Built unmodified from the single-file build (single/RubberBandSingle.cpp) with Microsoft
+Visual C++; the build script is native\build_rubberband.bat in the mp3_tuner source.
+
+===============================================================================
+NAudio 2.2.1
+-------------------------------------------------------------------------------
+https://github.com/naudio/NAudio
+
+Copyright 2020 Mark Heath
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software
+and associated documentation files (the "Software"), to deal in the Software without
+restriction, including without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or
+substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING
+BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+===============================================================================
+.NET runtime and Windows Forms
+-------------------------------------------------------------------------------
+Copyright (c) .NET Foundation and Contributors. Licensed under the MIT License.
+https://github.com/dotnet/runtime  -  https://github.com/dotnet/winforms
+
+===============================================================================
+MP3 decoding and encoding use the codecs built into Windows (Media Foundation / ACM);
+they are part of Windows and are not distributed with mp3_tuner.

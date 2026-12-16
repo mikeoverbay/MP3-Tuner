@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  mp3_tuner installer (one MSI per platform).
+  Built by installer\build_installer.bat:
+    wix build -arch x86 -d PublishDir=..\publish\win-x86 -d Platform=x86 ...  ->  mp3_tuner-setup-32bit.msi
+    wix build -arch x64 -d PublishDir=..\publish\win-x64 -d Platform=x64 ...  ->  mp3_tuner-setup-64bit.msi
+  Both share one UpgradeCode, so installing either one replaces any earlier mp3_tuner.
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+
+  <Package Name="mp3_tuner"
+           Manufacturer="Mike's Creations"
+           Version="$(var.Version)"
+           UpgradeCode="6E0C3B4A-6F1D-4C7E-9A35-2B7D1F0C8E51"
+           Scope="perMachine"
+           Compressed="yes">
+
+    <SummaryInformation Description="mp3_tuner $(var.Version) ($(var.Platform))" />
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of mp3_tuner is already installed." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <?if $(var.Platform) = x64 ?>
+    <Launch Condition="VersionNT64" Message="This is the 64-bit version of mp3_tuner. On 32-bit Windows, please use the 32-bit installer." />
+    <?endif?>
+    <Launch Condition="Installed OR VersionNT &gt;= 603" Message="mp3_tuner needs Windows 10 or newer." />
+
+    <Icon Id="AppIcon" SourceFile="..\assets\app.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/mikeoverbay/MP3-Tuner" />
+    <Property Id="ARPHELPLINK" Value="https://github.com/mikeoverbay/MP3-Tuner" />
+
+    <!-- Wizard: welcome, license (GPL), install folder, install, finish -->
+    <ui:WixUI Id="WixUI_InstallDir" InstallDirectory="INSTALLFOLDER" />
+    <WixVariable Id="WixUILicenseRtf" Value="License.rtf" />
+    <WixVariable Id="WixUIBannerBmp" Value="banner.bmp" />
+    <WixVariable Id="WixUIDialogBmp" Value="dialog.bmp" />
+
+    <StandardDirectory Id="ProgramFiles6432Folder">
+      <Directory Id="INSTALLFOLDER" Name="mp3_tuner" />
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+    <StandardDirectory Id="DesktopFolder" />
+
+    <Feature Id="Main" Title="mp3_tuner" Level="1" AllowAbsent="no">
+      <ComponentGroupRef Id="AppFiles" />
+      <ComponentRef Id="StartMenuShortcut" />
+      <ComponentRef Id="DesktopShortcut" />
+    </Feature>
+
+    <!-- Every file of the self-contained publish folder -->
+    <ComponentGroup Id="AppFiles" Directory="INSTALLFOLDER">
+      <Files Include="$(var.PublishDir)\**" />
+    </ComponentGroup>
+
+    <Component Id="StartMenuShortcut" Directory="ProgramMenuFolder">
+      <Shortcut Id="StartMenuShortcut" Name="mp3_tuner" Description="Shift songs by exact semitones, keeping the tempo"
+                Target="[INSTALLFOLDER]mp3_tuner.exe" WorkingDirectory="INSTALLFOLDER" Icon="AppIcon" />
+      <RegistryValue Root="HKCU" Key="Software\Mike's Creations\mp3_tuner" Name="StartMenuShortcut" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+
+    <Component Id="DesktopShortcut" Directory="DesktopFolder">
+      <Shortcut Id="DesktopShortcut" Name="mp3_tuner" Description="Shift songs by exact semitones, keeping the tempo"
+                Target="[INSTALLFOLDER]mp3_tuner.exe" WorkingDirectory="INSTALLFOLDER" Icon="AppIcon" />
+      <RegistryValue Root="HKCU" Key="Software\Mike's Creations\mp3_tuner" Name="DesktopShortcut" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+
+  </Package>
+</Wix>

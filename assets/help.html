@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>mp3_tuner help</title>
+<style>
+  body { background: #1e1f24; color: #e4e5e9; font: 14px/1.5 "Segoe UI", sans-serif; margin: 0; padding: 18px 26px 30px; }
+  h1 { color: #f08028; font-size: 22px; margin: 0 0 2px; }
+  h2 { color: #f08028; font-size: 16px; margin: 22px 0 6px; padding-bottom: 3px; border-bottom: 1px solid #464954; }
+  p { margin: 6px 0; }
+  .sub { color: #969aa3; margin-bottom: 10px; }
+  ol, ul { margin: 6px 0; padding-left: 22px; }
+  li { margin: 3px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0; }
+  td { padding: 5px 8px; vertical-align: top; border-bottom: 1px solid #30323a; }
+  td.k { white-space: nowrap; color: #ffffff; font-weight: 600; width: 1%; }
+  kbd { background: #30323a; border: 1px solid #464954; border-radius: 3px; padding: 0 5px; font: 12px Consolas, monospace; color: #fff; }
+  .o { color: #f08028; } .g { color: #5acd7d; } .r { color: #f05f55; } .b { color: #5aaaff; }
+  .tip { background: #2a2420; border-left: 3px solid #cc5500; padding: 7px 10px; margin: 10px 0; }
+  a { color: #f08028; }
+</style>
+</head>
+<body>
+
+<h1>mp3_tuner</h1>
+<p class="sub">Shift songs up or down by exact semitones, keeping the tempo. Made for singers and vocal training.</p>
+
+<h2>Quick start</h2>
+<ol>
+  <li><b>Load songs</b>: click <b>Open song…</b> or <b>Open folder…</b>, or drag songs or folders onto the window. MP3 and WAV both work.</li>
+  <li><b>Pick the shift</b>: set <b>Shift by</b> to the number of semitones (+ = higher, − = lower).</li>
+  <li><b>Check it by ear</b> (optional): <b>A/B test</b> plays a clip, and you press <kbd>A</kbd> / <kbd>B</kbd> to flip between original and shifted.</li>
+  <li><b>Process</b>: <b>Process selected</b> or <b>Process all</b>. Each finished song turns <span class="g">green ✓</span>.</li>
+</ol>
+<div class="tip">Your original files are never changed. Each result is saved as a <b>new file</b> in a <b>Tuned</b> folder
+beside the song, e.g. <i>Music\Tuned\Song (+2 st).mp3</i>, or in a folder you choose under <b>Save processed songs</b>.
+MP3 stays MP3, WAV stays WAV. When you open a folder, its Tuned folders are skipped, so finished songs don't show up as new ones.</div>
+
+<h2>Toolbar</h2>
+<table>
+  <tr><td class="k">Open song…</td><td>Load one or more songs. The list shows just those.</td></tr>
+  <tr><td class="k">Open folder…</td><td>Load every MP3/WAV in a folder and its subfolders.</td></tr>
+  <tr><td class="k">▶ Play / ■ Stop</td><td>Play the selected song from the cursor. <kbd>Space</kbd> does the same.</td></tr>
+  <tr><td class="k">Autoplay</td><td>When ON, clicking a song in the list plays it straight away.</td></tr>
+  <tr><td class="k">Equalizer…</td><td>16-band EQ, heard live. Tick <i>Also apply when processing</i> to bake it into the saved files.</td></tr>
+  <tr><td class="k">Process selected</td><td>Shift the selected song (or every song in a selected folder).</td></tr>
+  <tr><td class="k">Process all</td><td>Shift every song in the list that isn't done yet. <b>Cancel</b> stops after cleaning up the current file.</td></tr>
+  <tr><td class="k">Output</td><td>Where you hear the sound: <i>Windows default</i>, or pick headphones / speakers.</td></tr>
+  <tr><td class="k">Save settings</td><td>Remember your settings, EQ and window layout for next time.</td></tr>
+</table>
+
+<h2>Song list colors</h2>
+<p>white = not processed yet · <span class="o">orange</span> = processing now · <span class="g">green ✓</span> = done ·
+<span class="r">red ✗</span> = failed (hover over it to see why). Right-click a song for more options, such as showing the new file in Explorer.</p>
+
+<h2>Settings panel</h2>
+<table>
+  <tr><td class="k">Shift by</td><td>Semitones up (+) or down (−). The line below names the interval, e.g. <i>Up a whole step</i>.</td></tr>
+  <tr><td class="k">Song key</td><td>Optional: pick the song's key to see the new key.</td></tr>
+  <tr><td class="k">Fine tune…</td><td>Extra shift in cents (1/100 of a semitone), e.g. A440 → A432. It resets to 0 whenever you load songs and applies to the whole batch.</td></tr>
+  <tr><td class="k">Keep speed</td><td>The normal choice: pitch changes and the tempo stays exactly the same.</td></tr>
+  <tr><td class="k">Tape style</td><td>Like speeding up / slowing down a tape: pitch and speed change together.</td></tr>
+  <tr><td class="k">Preserve formants</td><td>Keeps voices sounding natural (less "chipmunk") on big shifts.</td></tr>
+  <tr><td class="k">A/B test</td><td>Makes a clip (length in seconds) from the cursor position. <kbd>A</kbd> = original, <kbd>B</kbd> = shifted. Loop repeats it until you stop it: click the button again (it says <b>Stop</b>), or press <kbd>Space</kbd> or <kbd>Esc</kbd>. The tone test works the same way.</td></tr>
+  <tr><td class="k">Tone test</td><td>Plays a pure A4 (440 Hz) and the same note shifted, to hear exactly what the shift does.</td></tr>
+</table>
+
+<h2>Visualizers</h2>
+<p><span class="b">Blue</span> = the original waveform, <span class="g">green</span> = the processed one.
+Click anywhere on a waveform to jump there and play. The spectrum on the right shows the loudest note as it plays,
+e.g. <i>A4 +2¢</i>, which is handy for checking tuning.</p>
+
+<h2>Keys</h2>
+<p><kbd>F1</kbd> help · <kbd>Space</kbd> play / stop · <kbd>Esc</kbd> stop · <kbd>A</kbd> / <kbd>B</kbd> switch during a listening test ·
+double-click a song to play it · double-click an EQ slider to reset it.</p>
+
+<h2>Accuracy</h2>
+<p>Pitch shifting uses the Rubber Band engine (an FFT phase vocoder). Shifted notes land within a few hundredths
+of a cent of the exact pitch (a trained ear notices about 5 cents), and songs keep their exact length and beat.
+To check your own copy, run <i>mp3_tuner.exe --selftest</i> from a command prompt.</p>
+
+<p class="sub" style="margin-top:22px">mp3_tuner is free software (GPL v2 or later). Source and updates:
+<a href="https://github.com/mikeoverbay/MP3-Tuner">github.com/mikeoverbay/MP3-Tuner</a></p>
+</body>
+</html>

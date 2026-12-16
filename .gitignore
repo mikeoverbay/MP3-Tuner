@@ -1,0 +1,10 @@
+/bin/
+/obj/
+.vs/
+*.user
+selftest_results.txt
+publish/
+installer/out/
+native/obj/
+native/bin/**/*.exp
+native/bin/**/*.lib
