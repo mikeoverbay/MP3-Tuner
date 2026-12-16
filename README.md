@@ -10,6 +10,8 @@
 Not sure which one? Open **Settings → System → About** and look at *System type*.
 Nothing else needs installing: everything mp3_tuner needs is inside the installer.
 
+![mp3_tuner playing a song: song list, pitch shift settings, waveform and live spectrum](docs/screenshot.png)
+
 ---
 
 ## What it does
