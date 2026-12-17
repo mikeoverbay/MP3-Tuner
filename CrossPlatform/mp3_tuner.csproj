@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Cross-platform mp3_tuner (Windows + macOS), C# + Avalonia.
+       The Windows-only VB version lives one folder up and is unchanged. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>mp3_tuner</AssemblyName>
+    <RootNamespace>Mp3Tuner</RootNamespace>
+    <Version>1.0.0</Version>
+    <Product>mp3_tuner</Product>
+    <Company>Mike's Creations</Company>
+    <Copyright>Copyright (c) 2026 Mike's Creations. GPL v2 or later.</Copyright>
+    <ApplicationIcon>..\assets\app.ico</ApplicationIcon>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <BuiltInComInteropSupport>false</BuiltInComInteropSupport>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\assets\app.ico" LogicalName="app.ico" />
+    <EmbeddedResource Include="..\assets\help.html" LogicalName="help.html" />
+    <None Include="..\COPYING" Link="COPYING" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="THIRD-PARTY-NOTICES.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="native\**;publish\**;bin\**;obj\**" />
+    <None Remove="native\**;publish\**" />
+  </ItemGroup>
+
+  <!-- The native library (miniaudio + LAME + Rubber Band), built by native\build_windows.bat or the Mac build. -->
+  <ItemGroup Condition="Exists('native\bin\win-x64\tunernative.dll') And (('$(RuntimeIdentifier)' == '' And $([MSBuild]::IsOSPlatform('Windows'))) Or '$(RuntimeIdentifier)' == 'win-x64')">
+    <None Include="native\bin\win-x64\tunernative.dll" Link="tunernative.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup Condition="Exists('native\bin\osx\libtunernative.dylib') And (('$(RuntimeIdentifier)' == '' And $([MSBuild]::IsOSPlatform('OSX'))) Or $(RuntimeIdentifier.StartsWith('osx')))">
+    <None Include="native\bin\osx\libtunernative.dylib" Link="libtunernative.dylib" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

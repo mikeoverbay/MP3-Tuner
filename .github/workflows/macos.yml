@@ -1,0 +1,42 @@
+# Builds the cross-platform mp3_tuner for macOS (Apple Silicon + Intel), runs its self-test on a
+# real Mac, and keeps the zipped apps as downloadable build artifacts.
+name: macOS build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['CrossPlatform/**', 'native/rubberband/**', 'assets/**', '.github/workflows/macos.yml']
+
+jobs:
+  build:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Build native library (universal)
+        run: sh CrossPlatform/native/build_macos.sh
+      - name: Make apps
+        run: |
+          sh CrossPlatform/macos/make_app.sh osx-arm64
+          sh CrossPlatform/macos/make_app.sh osx-x64
+      - name: Self-test (Apple Silicon)
+        run: CrossPlatform/publish/osx-arm64/mp3_tuner.app/Contents/MacOS/mp3_tuner --selftest
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mp3_tuner-macOS
+          path: CrossPlatform/publish/*.zip
+
+  test-intel:
+    needs: build
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: mp3_tuner-macOS
+      - name: Self-test (Intel)
+        run: |
+          ditto -x -k mp3_tuner-macOS-x64.zip .
+          mp3_tuner.app/Contents/MacOS/mp3_tuner --selftest

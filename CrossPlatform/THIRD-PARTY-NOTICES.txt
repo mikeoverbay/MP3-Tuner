@@ -1,0 +1,71 @@
+mp3_tuner (cross-platform edition, for macOS and Windows)
+Copyright (C) 2026 Mike's Creations
+
+This program is free software; you can redistribute it and/or modify it under the terms of
+the GNU General Public License as published by the Free Software Foundation; either version 2
+of the License, or (at your option) any later version. See COPYING for the full license text.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY;
+without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+Source code: https://github.com/mikeoverbay/MP3-Tuner  (folder CrossPlatform)
+
+
+mp3_tuner includes the following third-party software, all compiled into the native library
+tunernative (libtunernative.dylib on macOS, tunernative.dll on Windows) unless noted.
+
+===============================================================================
+Rubber Band Library 4.0.0
+-------------------------------------------------------------------------------
+An audio time-stretching and pitch-shifting library.
+Copyright 2007-2024 Particular Programs Ltd.
+https://breakfastquay.com/rubberband/
+Source: https://github.com/breakfastquay/rubberband
+
+Licensed under the GNU General Public License, version 2 or later (see COPYING).
+Built unmodified from the single-file build (single/RubberBandSingle.cpp).
+
+===============================================================================
+LAME 3.100 (MP3 encoder)
+-------------------------------------------------------------------------------
+Copyright (c) 1999-2017 The LAME Project and its contributors.
+https://lame.sourceforge.io/   Source: https://sourceforge.net/projects/lame/
+
+Licensed under the GNU Library General Public License, version 2 or later (LGPL).
+Built unmodified from the 3.100 release; the source is in CrossPlatform/native/lame
+of the mp3_tuner source, with its full license in CrossPlatform/native/lame/COPYING.
+
+MPEG Layer-3 audio coding: the MP3 patents have expired.
+
+===============================================================================
+miniaudio 0.11.26 (audio playback, output devices, MP3/WAV reading)
+-------------------------------------------------------------------------------
+Copyright 2025 David Reid.  https://miniaud.io
+Choice of public domain (Unlicense) or MIT No Attribution:
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software
+and associated documentation files (the "Software"), to deal in the Software without
+restriction, including without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the
+Software is furnished to do so.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING
+BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+===============================================================================
+Avalonia 12 (user interface)
+-------------------------------------------------------------------------------
+Copyright (c) AvaloniaUI OÜ and contributors. Licensed under the MIT License.
+https://github.com/AvaloniaUI/Avalonia
+
+Inter font (bundled with Avalonia.Fonts.Inter): Copyright (c) 2016 The Inter Project Authors.
+Licensed under the SIL Open Font License 1.1. https://rsms.me/inter/
+
+===============================================================================
+.NET runtime
+-------------------------------------------------------------------------------
+Copyright (c) .NET Foundation and Contributors. Licensed under the MIT License.
+https://github.com/dotnet/runtime

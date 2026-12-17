@@ -10,6 +10,14 @@
 Not sure which one? Open **Settings → System → About** and look at *System type*.
 Nothing else needs installing: everything mp3_tuner needs is inside the installer.
 
+| Mac (macOS 14 or newer, including Tahoe 26) | Download |
+|---|---|
+| **Apple Silicon** (M1, M2, M3, M4… — most Macs from 2021 on) | [**mp3_tuner-macOS-arm64.zip**](https://github.com/mikeoverbay/MP3-Tuner/releases/latest/download/mp3_tuner-macOS-arm64.zip) |
+| **Intel** (older Macs) | [**mp3_tuner-macOS-x64.zip**](https://github.com/mikeoverbay/MP3-Tuner/releases/latest/download/mp3_tuner-macOS-x64.zip) |
+
+Not sure which one? Apple menu → **About This Mac**: *Chip: Apple M…* means Apple Silicon; *Processor: Intel* means Intel.
+See [Installing on a Mac](#installing-on-a-mac) below — the first launch needs one extra click.
+
 ![mp3_tuner playing a song: song list, pitch shift settings, waveform and live spectrum](docs/screenshot.png)
 
 ---
@@ -35,7 +43,7 @@ song keeps its exact length and beat.
   loudest note, e.g. `A4 +2¢`.
 - **16-band equalizer**, heard live and optionally applied to the saved files. Raising a slider
   brings that band forward by turning the rest down, so it never clips: handy for picking out a voice.
-- **Pick your speakers or headphones**, or just use the Windows default.
+- **Pick your speakers or headphones**, or just use the system default.
 - Dark interface with burnt-orange accents; press **F1** in the app for help.
 
 ## How to use it
@@ -44,6 +52,22 @@ song keeps its exact length and beat.
 2. Set **Shift by** to the number of semitones (+ higher, − lower).
 3. Optional: **A/B test** to check it by ear (press **A** / **B** to switch).
 4. **Process selected** or **Process all**.
+
+## Installing on a Mac
+
+1. Download the zip for your Mac (table at the top) and double-click it. You get **mp3_tuner.app**.
+2. Drag **mp3_tuner.app** into your **Applications** folder.
+3. Double-click it. The first time, macOS says it can't check the app for malicious software
+   (mp3_tuner is free and isn't registered with Apple). Click **Done**.
+4. Open **System Settings → Privacy & Security**, scroll down to *"mp3_tuner" was blocked…*,
+   click **Open Anyway**, enter your password, then click **Open**.
+
+That's only needed once; after that it opens like any other app. If **Open Anyway** doesn't show up,
+this Terminal command does the same thing:
+
+```
+xattr -dr com.apple.quarantine /Applications/mp3_tuner.app
+```
 
 ## Accuracy
 
@@ -54,13 +78,15 @@ over a 60-second click track. Current results: worst pitch error **0.014 cents**
 notices about 5 cents). Run it yourself:
 
 ```
-"C:\Program Files\mp3_tuner\mp3_tuner.exe" --selftest
+"C:\Program Files\mp3_tuner\mp3_tuner.exe" --selftest                  (Windows)
+/Applications/mp3_tuner.app/Contents/MacOS/mp3_tuner --selftest         (Mac, in Terminal)
 ```
 
 ## Requirements
 
-Windows 10 or 11, 32- or 64-bit. MP3 encoding and decoding use the codecs built into Windows (on
-Windows "N" editions, install the free Media Feature Pack).
+- **Windows** 10 or 11, 32- or 64-bit. MP3 encoding and decoding use the codecs built into Windows (on
+  Windows "N" editions, install the free Media Feature Pack).
+- **Mac**: macOS 14 Sonoma or newer (tested on macOS Tahoe 26), Apple Silicon or Intel. Nothing else to install.
 
 ## Building from source
 
@@ -72,8 +98,18 @@ dotnet build -c Release            builds the app (bin\Release\net10.0-windows)
 installer\build_installer.bat      publishes both versions and builds both installers (installer\out)
 ```
 
+The Mac version is a separate cross-platform build (C# + Avalonia) in the [CrossPlatform](CrossPlatform) folder.
+GitHub builds and tests it on real Macs ([workflow](.github/workflows/macos.yml)); to build it on a Mac yourself
+(needs the .NET 10 SDK and Xcode's command-line tools):
+
+```
+sh CrossPlatform/native/build_macos.sh           builds the audio/pitch library (universal)
+sh CrossPlatform/macos/make_app.sh osx-arm64     makes mp3_tuner.app and its zip (or osx-x64)
+```
+
 ## License
 
 mp3_tuner is free software under the **GNU General Public License v2 or later** (see [COPYING](COPYING)),
 because it includes the GPL-licensed Rubber Band Library. It also uses [NAudio](https://github.com/naudio/NAudio)
-(MIT). See [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
+(MIT). See [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt). The Mac version also uses LAME (LGPL), miniaudio and
+Avalonia (MIT); see [CrossPlatform/THIRD-PARTY-NOTICES.txt](CrossPlatform/THIRD-PARTY-NOTICES.txt).

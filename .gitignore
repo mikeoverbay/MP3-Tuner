@@ -8,3 +8,9 @@ installer/out/
 native/obj/
 native/bin/**/*.exp
 native/bin/**/*.lib
+CrossPlatform/bin/
+CrossPlatform/obj/
+CrossPlatform/publish/
+CrossPlatform/native/obj/
+CrossPlatform/native/bin/**/*.exp
+CrossPlatform/native/bin/**/*.lib
