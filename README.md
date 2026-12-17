@@ -33,7 +33,8 @@ song keeps its exact length and beat.
   *preserve formants* setting that keeps voices natural on big shifts.
 - **Waveform and live spectrum**: click the waveform to jump anywhere; the spectrum shows the
   loudest note, e.g. `A4 +2¢`.
-- **16-band equalizer**, heard live and optionally applied to the saved files.
+- **16-band equalizer**, heard live and optionally applied to the saved files. Raising a slider
+  brings that band forward by turning the rest down, so it never clips: handy for picking out a voice.
 - **Pick your speakers or headphones**, or just use the Windows default.
 - Dark interface with burnt-orange accents; press **F1** in the app for help.
 
